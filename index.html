@@ -13,55 +13,5 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 
-    <!-- Chatbot widget -->
-    <style>
-      #jeeva-chat-toggle {
-        position: fixed; bottom: 24px; right: 24px; z-index: 9999;
-        width: 60px; height: 60px; border-radius: 50%; border: none;
-        background: #1e3a8a; color: #fff; cursor: pointer;
-        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-        display: flex; align-items: center; justify-content: center;
-        transition: transform 0.2s ease;
-      }
-      #jeeva-chat-toggle:hover { transform: scale(1.08); }
-      #jeeva-chat-panel {
-        position: fixed; bottom: 96px; right: 24px; z-index: 9999;
-        width: 380px; height: 560px; max-width: calc(100vw - 32px); max-height: calc(100vh - 120px);
-        border-radius: 16px; overflow: hidden; background: #fff;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-        display: none;
-      }
-      #jeeva-chat-panel.open { display: block; }
-      #jeeva-chat-panel iframe { width: 100%; height: 100%; border: none; }
-      @media (max-width: 480px) {
-        #jeeva-chat-panel { right: 16px; bottom: 88px; width: calc(100vw - 32px); height: calc(100vh - 110px); }
-        #jeeva-chat-toggle { right: 16px; bottom: 16px; }
-      }
-    </style>
-    <div id="jeeva-chat-panel" aria-hidden="true"></div>
-    <button id="jeeva-chat-toggle" aria-label="Open chat" title="Chat with us">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    </button>
-    <script>
-      (function () {
-        var CHATBOT_URL = "https://jeeva-school-chatbot-2.onrender.com";
-        var panel = document.getElementById("jeeva-chat-panel");
-        var toggle = document.getElementById("jeeva-chat-toggle");
-        var loaded = false;
-        toggle.addEventListener("click", function () {
-          if (!loaded) {
-            var iframe = document.createElement("iframe");
-            iframe.src = CHATBOT_URL;
-            iframe.title = "Jeeva School Chatbot";
-            iframe.allow = "microphone; clipboard-write";
-            panel.appendChild(iframe);
-            loaded = true;
-          }
-          var open = panel.classList.toggle("open");
-          panel.setAttribute("aria-hidden", String(!open));
-          toggle.setAttribute("aria-label", open ? "Close chat" : "Open chat");
-        });
-      })();
-    </script>
   </body>
 </html>
